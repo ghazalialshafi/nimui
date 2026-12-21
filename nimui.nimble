@@ -4,7 +4,8 @@ author        = "Ghazali"
 description   = "A Nim port of HaxeUI: XML/CSS-driven GUI toolkit with SDL3 + Pixie (native) and DOM (browser) backends. Work in progress."
 license       = "MIT"
 srcDir        = "src"
-installDirs   = @["assets"]
+# "." keeps Nimble's whitelist install mode from dropping src/; assets live at the repo root.
+installDirs   = @[".", "assets"]
 
 # Dependencies (strictly pinned to the tested Pixie stack)
 requires "nim >= 2.2.0"
