@@ -1,7 +1,7 @@
 # Third-party notices
 
 nimui is a **port of [HaxeUI](https://github.com/haxeui)** to Nim. The toolkit logic, the component set, the
-XML/CSS vocabulary and the default/dark theme (CSS + images in `assets/haxeui-core/`) come from HaxeUI and are
+XML/CSS vocabulary and the default/dark theme (CSS + images in `src/assets/haxeui-core/`) come from HaxeUI and are
 used under its MIT license. The reference sources (haxeui-core, haxeui-kha, haxeui-html5, component-explorer) are
 **not** included in this repository.
 
@@ -39,8 +39,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Assets — please review before redistributing
 
-- `assets/haxeui-core/…` — theme images from haxeui-core (MIT, above).
-- `assets/styles/default/Roboto-Regular.ttf`, `Roboto-Bold.ttf` — Roboto, © The Roboto Project Authors, SIL Open Font License 1.1
-  (`assets/styles/default/Roboto-OFL.txt`). Static instances of the Google Fonts variable Roboto, subset (hinting removed).
+- `src/assets/haxeui-core/…` — theme images from haxeui-core (MIT, above).
+- `src/assets/styles/default/Roboto-Regular.ttf`, `Roboto-Bold.ttf` — Roboto, © The Roboto Project Authors, SIL Open Font License 1.1
+  (`src/assets/styles/default/Roboto-OFL.txt`). Static instances of the Google Fonts variable Roboto, subset (hinting removed).
 - `examples/explorer/assets/` — icons, images and fonts taken from HaxeUI's component-explorer sample (the upstream
   repository has no separate license file) (the explorer no longer ships its own Roboto copy). Used here only by the demo application.

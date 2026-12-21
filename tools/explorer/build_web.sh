@@ -7,7 +7,7 @@ OUT=${1:-/tmp/explorer_web}
 rm -rf "$OUT"; mkdir -p "$OUT"
 nim js -d:release -d:nimStringHash2 ${CHECKS:+}$([ -z "$CHECKS" ] && echo "--boundChecks:off") --hints:off --warnings:off -o:"$OUT/explorer.js" examples/explorer/explorer.nim
 [ -z "$NOHASHPATCH" ] && node tools/explorer/patch_js_hash.js "$OUT/explorer.js"
-cp -r assets "$OUT/assets"                              # toolkit theme assets
+cp -r src/assets "$OUT/assets"                              # toolkit theme assets
 cp -r examples/explorer/assets/. "$OUT/assets/"         # explorer images/icons (+ text resources, harmless)
 # --bundle --format=iife makes the (very long) top level Nim names local so they get mangled, and drops unused top level code: -33% size
 if command -v esbuild >/dev/null; then esbuild "$OUT/explorer.js" --bundle --format=iife --minify ${KEEPNAMES:+--keep-names --minify-whitespace=false --minify-identifiers=false} --outfile="$OUT/explorer.min.js" --log-level=error && rm "$OUT/explorer.js"; else mv "$OUT/explorer.js" "$OUT/explorer.min.js"; fi

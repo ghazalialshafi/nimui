@@ -12,8 +12,8 @@ proc hostFileExists(path: string): bool {.compileTime.} =
     fileExists(path)
 
 proc findAssetsRoot(): string {.compileTime.} =
-  ## the toolkit's assets dir: <repo>/assets when compiling from a checkout (src/nimui/backend/..), or <package>/assets
-  ## in an installed nimble package (nimble copies src/* and installDirs to the package root)
+  ## the toolkit's assets dir: <repo>/src/assets when compiling from a checkout (src/nimui/backend/..), or
+  ## <package>/assets in an installed nimble package (nimble flattens src/* to the package root)
   var d = currentSourcePath().parentDir()
   for i in 0 .. 5:
     if hostFileExists(d / "assets" / "haxeui-core" / "module.xml"): return d / "assets"
