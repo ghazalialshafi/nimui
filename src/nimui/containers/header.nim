@@ -46,10 +46,11 @@ method resizeChildren*(self: HeaderLayout) =
   for child in self.component.childComponents:
     if child.includeInLayout and child.height() > maxH:
       maxH = child.height()
+  if maxH <= 0: return
 
   for child in self.component.childComponents:
     if child of Column and child.includeInLayout:
-      child.height = maxH
+      child.componentHeight = maxH
 
 proc newHeaderBuilder*(header: Header): HeaderBuilder =
   HeaderBuilder(component: header)
