@@ -55,7 +55,7 @@ method validateComponentData*(self: CompoundItemRenderer) =
 
 proc header*(self: TableView): Header = self.headerComp
 
-proc columns(self: TableView): seq[Column] =
+proc columns*(self: TableView): seq[Column] =
   if self.headerComp.isNil: return @[]
   for c in self.headerComp.childComponents:
     if c of Column: result.add Column(c)
@@ -103,6 +103,51 @@ proc buildRow(self: TableView): ItemRenderer =
 
 proc tableLayout(self: TableView): TableViewLayout =
   if self.layout of TableViewLayout: TableViewLayout(self.layout) else: nil
+
+# ---------------------------------------------------------------- columns (resize / reorder), also from code
+proc columnIds*(self: TableView): seq[string] =
+  ## the column ids in their current order (store it to restore a user's arrangement)
+  for c in self.columns(): result.add c.id
+
+proc columnWidth*(self: TableView, id: string): float =
+  for c in self.columns():
+    if c.id == id: return c.width()
+  -1.0
+
+proc setColumnWidth*(self: TableView, id: string, width: float) =
+  ## fixed width in px (a percent width is dropped); respects Column.minWidth
+  for c in self.columns():
+    if c.id == id:
+      c.percentWidth = none(float)
+      c.width = max(c.minWidth, width)
+      self.headerComp.invalidateComponentLayout()
+      self.invalidateComponentLayout()
+      return
+
+proc rebuildRows*(self: TableView)
+
+proc moveColumn*(self: TableView, id: string, toIndex: int) =
+  ## moves the column to position `toIndex` among the columns (rows are rebuilt)
+  let cols = self.columns()
+  var from0 = -1
+  for i, c in cols:
+    if c.id == id: from0 = i
+  if from0 < 0 or cols.len == 0: return
+  let to0 = clamp(toIndex, 0, cols.high)
+  if to0 == from0: return
+  let h = self.headerComp
+  h.setComponentIndex(cols[from0], h.getComponentIndex(cols[to0]))
+  h.invalidateComponentLayout()
+  self.rebuildRows()
+  var ev = newColumnEvent(EventColumnMoved)
+  ev.column = id; ev.oldIndex = from0; ev.index = to0
+  self.dispatch(ev)
+
+proc setColumnOrder*(self: TableView, ids: openArray[string]) =
+  ## applies a stored order (unknown ids ignored, columns not listed keep their relative order at the end)
+  var i = 0
+  for id in ids:
+    if id in self.columnIds(): self.moveColumn(id, i); inc i
 
 proc rebuildRows*(self: TableView) =
   ## columns changed: drop every row so the layout recreates them from the new header
@@ -181,6 +226,12 @@ method addComponent*(self: TableViewBuilder, child: Component): Component =
     let h = Header(child)
     tv.headerComp = h
     h.registerEvent(EventComponentAdded, proc(e: UIEvent) = tv.rebuildRows())
+    h.registerEvent(EventColumnMoved, proc(e: ColumnEvent) =       # the user dragged a column: rows follow, apps are told
+      tv.rebuildRows()
+      tv.dispatch(e))
+    h.registerEvent(EventColumnResized, proc(e: ColumnEvent) =
+      tv.invalidateComponentLayout()
+      tv.dispatch(e))
     h.registerEvent(EventSortChanged, proc(e: SortEvent) =
       tv.dispatch(e)
       if not e.canceled:

@@ -1,5 +1,5 @@
 nimcache/
-web/
+/web/
 *.exe
 *.o
 /explorer

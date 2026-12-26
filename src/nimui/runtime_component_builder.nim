@@ -40,6 +40,7 @@ import ./components/button
 import ./components/text_field
 import ./components/tab_bar
 import ./components/column
+import ./containers/header
 import ./layouts/layout_factory
 import ./parsers/ui/ui_ast
 import ./parsers/ui/component_parser
@@ -164,6 +165,13 @@ proc setSpecific(c: Component, name, v: string): bool =
     return true
   try:
     case name
+    of "reorderable":
+      if c of Header: Header(c).columnsReorderable = parseBool(v)
+      elif c of Column: Column(c).reorderable = parseBool(v)
+      else: return false
+    of "minWidth", "minwidth":
+      if c of Column: Column(c).minWidth = parseFloat(v)
+      else: return false
     of "columns":
       if c of Grid: Grid(c).columns = parseInt(v)
       elif c of Form: Form(c).columns = parseInt(v)
@@ -267,6 +275,8 @@ proc setSpecific(c: Component, name, v: string): bool =
       else: return false
     of "resizable":
       if c of Window: Window(c).resizable = parseBool(v)
+      elif c of Header: Header(c).columnsResizable = parseBool(v)       # <header resizable="true">
+      elif c of Column: Column(c).resizable = parseBool(v)              # <column resizable="true">
       else: return false
     of "minimizable", "maximizable", "collapsable":
       if c of Window: c.behaviours.set(name, toVariant(parseBool(v)))

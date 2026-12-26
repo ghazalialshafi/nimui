@@ -531,6 +531,7 @@ proc onMouseDown(self: ScrollViewEvents, e: MouseEvent) =
     # this a slider inside a scrolling view could not be dragged (the scroll view cancels the screen mouse-move events and
     # pauses the contents), only tapped: on touch screens that is the normal case.
     if c.hasTextInput() or c of Scroll or c of Range: return
+    if not c.claimsDrag.isNil and c.claimsDrag(e.screenX, e.screenY): return      # e.g. a table column edge / header drag
   self.offset = newPoint()
   if not hscroll.isNil: self.offset.x = hscroll.pos + e.screenX
   if not vscroll.isNil: self.offset.y = vscroll.pos + e.screenY

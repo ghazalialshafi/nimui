@@ -64,6 +64,7 @@ type
     skClasses*: seq[string]
     nodeName*: string
     className*: string
+    claimsDrag*: proc(screenX, screenY: float): bool {.closure.}   ## true when a press at this point starts a drag the component handles itself (scroll views then do not take it for drag-scrolling)
     backendData*: RootRef           ## opaque per-component slot owned by the active backend (DOM nodes, ...)
     parentComponent*: Component
     childComponents*: seq[Component]

@@ -35,3 +35,19 @@ discard row.addComponent(rh); discard row.addComponent(grid)
 ```
 Limits: not available from XML yet; the label list uses the default list border/style (style it with `.listview` rules via
 `rh.addClass(...)` on the list if needed).
+
+## Column resizing and reordering
+Opt in per table header (or per column), from XML or code:
+```xml
+<header resizable="true" reorderable="true">          <!-- all columns -->
+  <column id="name" text="Name" width="140" minWidth="60"/>
+  <column id="id" text="Id" width="60" resizable="false"/>   <!-- a column can opt in/out only via code when the header is off -->
+</header>
+```
+* **Resize**: drag the right edge of a column header (6 px zone, `col-resize` cursor); the width becomes fixed px (a percent
+  width is dropped); never below `Column.minWidth` (default 24). **Reorder**: press a column header and drag it over another
+  column; rows follow live. A drag never counts as a sort click; a plain click still sorts.
+* Events on the table: `EventColumnResized` / `EventColumnMoved` (`ColumnEvent`: `column` id, `index`, `oldIndex`, `width`).
+* Code: `table.columnIds()`, `columnWidth(id)`, `setColumnWidth(id, w)`, `moveColumn(id, toIndex)`, `setColumnOrder(ids)`;
+  store `columnIds()` + widths on the events to restore a user's layout. Style hook while dragging: class `column-dragging`.
+* Touch uses the same path (finger = mouse); the 6 px edge zone is small for fingers - make columns wider or reorder-only on touch.

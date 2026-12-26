@@ -14,6 +14,8 @@
 | EventAppStarted | AppEvent | appstarted |
 | EventAppClosed | AppEvent | appclosed |
 | EventAppExited | AppEvent | appexited |
+| EventColumnResized | ColumnEvent | columnresized |
+| EventColumnMoved | ColumnEvent | columnmoved |
 | EventDragStart | DragEvent | dragstart |
 | EventDrag | DragEvent | drag |
 | EventDragEnd | DragEvent | dragend |

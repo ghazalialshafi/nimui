@@ -13,6 +13,12 @@ export button
 type
   Column* = ref object of Button
     sortField*: string
+    resizable*: bool            ## the user can drag the right edge (also true when the Header says so)
+    reorderable*: bool          ## the user can drag the column to another position (also true when the Header says so)
+    minWidth*: float            ## smallest width a drag can give the column
+    suppressClick*: bool        ## set while / right after a drag so the release does not count as a sort click
+    edgeCursor*: bool           ## the pointer is on the resize edge (col-resize cursor shown)
+    dragWired*: bool            ## the header's drag handlers are registered on this column
     sortDirectionVal: Option[SortDirection]
 
 proc sortable*(self: Column): bool {.inline.} = self.hasClass("sortable")
@@ -32,10 +38,11 @@ proc `sortDirection=`*(self: Column, dir: Option[SortDirection]) =
     of SortDirection.Descending: self.addClass("sort-desc")
 
 proc newColumn*(text: string = ""): Column =
-  result = Column(sortField: "", sortDirectionVal: none(SortDirection))
+  result = Column(sortField: "", sortDirectionVal: none(SortDirection), minWidth: 24.0)
   result.setupButton(proc(): Layout = newButtonLayout(), "Column", "Button", "InteractiveComponent")
   let col = result
   col.registerEvent(EventClick, proc(e: MouseEvent) =
+    if col.suppressClick: col.suppressClick = false; return      # the mouse-up of a resize / reorder drag
     if not col.sortable: return
     if col.sortDirectionVal.isNone: col.sortDirection = some(SortDirection.Ascending)
     elif col.sortDirectionVal.get() == SortDirection.Ascending: col.sortDirection = some(SortDirection.Descending)

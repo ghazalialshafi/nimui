@@ -780,7 +780,7 @@ types: TabView < Component, TabViewLayout < DefaultLayout, TabViewBuilder < Comp
 ## nimui/containers/table_view
 types: CompoundItemRenderer < ItemRenderer, TableView < ListView, TableViewLayout < VerticalVirtualLayout, TableViewBuilder < ListViewBuilder
 - **CompoundItemRenderer**: validateComponentData
-- **TableView**: header: Header; rebuildRows; addColumn(text: string): Column; removeColumn(text: string); clearContents(clearHeader: bool = false)
+- **TableView**: header: Header; columns: seq[Column]; columnIds: seq[string]; columnWidth(id: string): float; setColumnWidth(id: string, width: float); rebuildRows; moveColumn(id: string, toIndex: int); setColumnOrder(ids: openArray[string]); addColumn(text: string): Column; removeColumn(text: string); clearContents(clearHeader: bool = false)
 - **TableViewLayout**: verticalConstraintModifier: float; resizeChildren; repositionChildren; calcAutoSize(exclusions: seq[Component] = @[]): Size
 - **TableViewBuilder**: create; addComponent(child: Component): Component; removeComponent(child: Component, dispose: bool = true, invalidate: bool = true): Component
 - *free*: newCompoundItemRenderer: CompoundItemRenderer; newTableView: TableView
@@ -1011,6 +1011,11 @@ types: AnimationEvent < UIEvent
 
 ## nimui/events/app_event
 types: AppEvent < UIEvent
+
+## nimui/events/column_event
+types: ColumnEvent < UIEvent
+- **EventType**: newColumnEvent: ColumnEvent
+- **ColumnEvent**: clone: UIEvent
 
 ## nimui/events/drag_event
 types: DragEvent < UIEvent
